@@ -1,0 +1,20 @@
+# git's .gitignore has no trailing inline comments: every comment on its own line.
+
+# Model weights (6.6 GB, fetched by scripts/fetch_weights.sh)
+/weights
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Your footage and everything generated from it
+videos/
+pipeline/results/
+pipeline/seq_*/
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*_frames/

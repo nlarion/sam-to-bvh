@@ -1,0 +1,39 @@
+# Everything except torch (CUDA-specific wheel) and detectron2 (pinned git
+# commit) - see "Install" in README.md for those two. Verified with python 3.11,
+# torch 2.6.0+cu124 on an RTX 3090.
+pytorch-lightning
+pyrender
+opencv-python
+yacs
+scikit-image
+einops
+timm
+dill
+pandas
+rich
+hydra-core
+hydra-submitit-launcher
+hydra-colorlog
+pyrootutils
+webdataset
+chump
+networkx==3.2.1
+roma
+joblib
+seaborn
+appdirs
+cython
+jsonlines
+pytest
+xtcocotools
+loguru
+optree
+fvcore
+pycocotools
+huggingface_hub
+scipy
+matplotlib
+# setuptools 81+ removed pkg_resources, which detectron2's model_zoo imports:
+# the person detector dies at the first frame with
+# "No module named 'pkg_resources'".
+setuptools<81
