@@ -17,10 +17,9 @@ ordinary phone camera.
 | <img src="docs/media/jump_001.gif" width="420"> | <img src="docs/media/punch_001.gif" width="420"> |
 | <img src="docs/media/boxjump_002.gif" width="420"> | <img src="docs/media/flex_001.gif" width="420"> |
 
-> The characters in the right-hand panels come from the author's own
-> photo-to-rigged-character pipeline (built around
-> [UniRig](https://github.com/VAST-AI-Research/UniRig)); that part is not in
-> this repo. Any Mixamo-style rig works: the BVH bone names are the Mixamo ones.
+> The characters on the right come from my own photo-to-rigged-character
+> pipeline (built around [UniRig](https://github.com/VAST-AI-Research/UniRig)),
+> which isn't public. Any Mixamo-style rig works: the BVH bone names are the Mixamo ones.
 
 ## What it does
 
@@ -144,7 +143,7 @@ correction, the residual of the rigid BVH skeleton being explained by the
 estimator's own bone-length wobble, smoothed rotations staying orthonormal,
 dropped frames refilled.
 
-On the author's library, **85 of 90 converted takes pass every check**. The
+Of the 90 takes I've converted so far, **85 pass every check**. The
 five that do not are all hard action takes (a squat, a box jump, a ladder
 lean, pointing down, a finger-length ordering on a pointing take), and in at
 least one case the miss is 0.03 cm over a bound.
@@ -189,5 +188,5 @@ it, including the traps that cost the most time.
 - [MHR](https://github.com/facebookresearch/MHR) (submodule) and its assets:
   Apache 2.0.
 - [detectron2](https://github.com/facebookresearch/detectron2): Apache 2.0.
-- The footage and characters in `docs/media/` and `examples/` are the
-  author's own.
+- The footage in `docs/media/` and `examples/` is me, and the characters
+  are mine.
