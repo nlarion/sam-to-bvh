@@ -65,7 +65,7 @@ What you get in the BVH:
 ## Install
 
 ```bash
-git clone --recursive https://github.com/<you>/sam-to-bvh.git
+git clone --recursive https://github.com/nlarion/sam-to-bvh.git
 cd sam-to-bvh
 # (cloned without --recursive?  git submodule update --init)
 
@@ -135,19 +135,6 @@ What made the difference across ~90 takes:
   then looks slow and tentative on the character. Output quality is limited by
   the footage, not the pipeline.
 
-## Turning takes into game clips
-
-A take is a one-off performance; a game wants loops and in-place one-shots.
-These tools each print a `[gate]` line with the evidence that the cut is good:
-
-| tool | what it does |
-|---|---|
-| `pipeline/loop_cut.py` | take → seamless in-place cycle (walk / run / idle), loop seam blended |
-| `pipeline/take_trim.py` | turn take → in-place one-shot, net yaw written to a sidecar |
-| `pipeline/emote_trim.py` | action take → in-place emote one-shot |
-| `pipeline/mirror_bvh.py` | clip → left/right mirror (strafe right from a strafe-left take) |
-| `pipeline/yaw_align.py` | rotate a clip to a shared facing so crossfades do not spin |
-
 ## How well it works
 
 `test_convert.py` checks each conversion numerically: Euler round-trips,
@@ -165,7 +152,8 @@ least one case the miss is 0.03 cm over a bound.
 Known limits:
 
 - One person, one static camera.
-- Body and fingers only; facial animation is not part of this repo.
+- Body and fingers only. SAM 3D Body zeroes its own face prediction, so
+  facial expression needs a separate face tracker; that is planned, not here yet.
 - Fast motion blur and occluded limbs come out as smoothed guesses, as with
   any single-camera method.
 
