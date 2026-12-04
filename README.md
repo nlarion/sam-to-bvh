@@ -23,16 +23,6 @@ ordinary phone camera.
 
 ## What it does
 
-```mermaid
-flowchart TD
-    A["🎥 Your video"] --> B["Split into frames"]
-    B --> C["SAM 3D Body<br/>estimates the pose in every frame"]
-    C --> D["Map onto a Mixamo skeleton"]
-    D --> E["Add root motion<br/>and stand it upright"]
-    E --> F["Smooth out jitter"]
-    F --> G["📄 BVH file"]
-```
-
 Built on Meta's [SAM 3D Body](https://github.com/facebookresearch/sam-3d-body),
 which predicts **joint rotations** directly, and the
 [MHR](https://github.com/facebookresearch/MHR) body model. That is the key
