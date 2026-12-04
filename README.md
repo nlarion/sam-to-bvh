@@ -23,10 +23,14 @@ ordinary phone camera.
 
 ## What it does
 
-```
-video.mp4 ──ffmpeg──▶ frames ──SAM 3D Body──▶ per-joint rotations (MHR, 127 joints)
-                                                   │
-          BVH ◀── smooth ◀── root motion ◀── MHR → Mixamo retarget (numpy, no Blender)
+```mermaid
+flowchart TD
+    A["🎥 Your video"] --> B["Split into frames"]
+    B --> C["SAM 3D Body<br/>estimates the pose in every frame"]
+    C --> D["Map onto a Mixamo skeleton"]
+    D --> E["Add root motion<br/>and stand it upright"]
+    E --> F["Smooth out jitter"]
+    F --> G["📄 BVH file"]
 ```
 
 Built on Meta's [SAM 3D Body](https://github.com/facebookresearch/sam-3d-body),
