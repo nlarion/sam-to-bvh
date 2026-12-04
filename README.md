@@ -50,7 +50,8 @@ What you get in the BVH:
 - **The right frame rate, always.** It is read from the video with ffprobe,
   never typed, because a wrong Frame Time silently breaks every speed and
   cadence downstream.
-- **Optional fingers** (`--fingers`): 30 finger bones on top of the 22 body bones.
+- **Optional fingers** (`--fingers`): 30 finger bones on top of the 22 body bones; the punch
+  above uses it, which is why those are fists and not flat hands.
 
 ## Requirements
 
